@@ -23,7 +23,7 @@ export interface LLMRequestOptions {
   headers?: Record<string, string> | undefined;
   /**
    * Call tags merged into the TrueFoundry gateway `x-tfy-metadata` header for this call.
-   * Ignored for non-TrueFoundry providers.
+   * Other providers get only `tfg.thread_id`, as the `x-tfg-thread-id` header.
    */
   metadata?: AgentMetadata | undefined;
 }

@@ -172,9 +172,13 @@ function compatibleModel(config: VercelAIProviderConfig): LanguageModel {
 /** Gateway header carrying stringified JSON metadata (TrueFoundry AI Gateway). */
 const X_TFY_METADATA = 'x-tfy-metadata';
 
+/** Plain thread header for non-TrueFoundry providers, so a proxy can tell subagent calls apart. */
+const X_TFG_THREAD_ID = 'x-tfg-thread-id';
+
 /**
  * Merge client defaults with per-call headers/metadata.
  * TrueFoundry also stamps anthropic-beta, forward-pings, and folds `metadata` into `x-tfy-metadata`.
+ * Other providers get only `tfg.thread_id`, as `x-tfg-thread-id`.
  */
 export function buildOutboundRequestHeaders(input: {
   providerType: VercelAIProviderName;
@@ -187,7 +191,8 @@ export function buildOutboundRequestHeaders(input: {
   };
 
   if (input.providerType !== 'truefoundry') {
-    return headers;
+    const threadId = input.options?.metadata?.['tfg.thread_id'];
+    return threadId === undefined ? headers : { ...headers, [X_TFG_THREAD_ID]: threadId };
   }
 
   // More straightforward than mutating tool definitions for fine-grained tool streaming.

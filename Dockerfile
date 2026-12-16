@@ -81,9 +81,13 @@ FROM workspace AS frontend-builder
 ARG VITE_POSTHOG_HOST=https://us.i.posthog.com
 ARG VITE_POSTHOG_API_KEY=
 ARG VITE_SENTRY_DSN=
+# tsc + vite over the whole UI exceeds Node's default heap on builders with
+# less than ~16 GB, which aborts the build with a heap OOM.
+ARG FRONTEND_BUILD_MAX_OLD_SPACE_MB=6144
 ENV VITE_POSTHOG_HOST=$VITE_POSTHOG_HOST \
     VITE_POSTHOG_API_KEY=$VITE_POSTHOG_API_KEY \
-    VITE_SENTRY_DSN=$VITE_SENTRY_DSN
+    VITE_SENTRY_DSN=$VITE_SENTRY_DSN \
+    NODE_OPTIONS=--max-old-space-size=$FRONTEND_BUILD_MAX_OLD_SPACE_MB
 RUN pnpm install --frozen-lockfile --offline --filter frontend...
 COPY packages/trueforge-sdk packages/trueforge-sdk
 COPY packages/assistant-ui-runtime packages/assistant-ui-runtime

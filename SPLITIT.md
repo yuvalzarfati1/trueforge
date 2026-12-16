@@ -1,6 +1,6 @@
 # Splitit release branches
 
-Splitit deploys `splitit/v<version>` branches from the private repo `Splitit/Splitit.Trueforge`, tagged `splitit-v<version>` (with a `-<n>` suffix when a release is rebuilt). The public fork `yuvalzarfati1/trueforge` holds the same branches and is the source of upstream PRs. Each one is an upstream chart tag `charts/trueforge@<version>` with Splitit's fixes on top, one commit per fix. Drop a fix once upstream contains it.
+Splitit deploys `splitit/v<version>` branches from the private repo `Splitit/Splitit.Trueforge`, tagged `splitit-v<version>` (with a `-<n>` suffix when a release is rebuilt). To deploy it, see [`SPLITIT-HOSTED.md`](SPLITIT-HOSTED.md). The public fork `yuvalzarfati1/trueforge` holds the same branches and is the source of upstream PRs. Each one is an upstream chart tag `charts/trueforge@<version>` with Splitit's fixes on top, one commit per fix. Drop a fix once upstream contains it.
 
 ## Fixes carried
 

@@ -1,13 +1,14 @@
 # Splitit release branches
 
-This fork (`yuvalzarfati1/trueforge`) deploys `splitit/v<version>` branches. Each one is an upstream chart tag `charts/trueforge@<version>` with Splitit's fixes on top, one commit per fix. Drop a fix once upstream contains it.
+Splitit deploys `splitit/v<version>` branches from the private repo `Splitit/Splitit.Trueforge`, tagged `splitit-v<version>` (with a `-<n>` suffix when a release is rebuilt). The public fork `yuvalzarfati1/trueforge` holds the same branches and is the source of upstream PRs. Each one is an upstream chart tag `charts/trueforge@<version>` with Splitit's fixes on top, one commit per fix. Drop a fix once upstream contains it.
 
 ## Fixes carried
 
-| Fix | Commit on `splitit/v0.189.0` | Fork branch (upstream PR source) | Upstream PR / issue | Drop when |
-| --- | --- | --- | --- | --- |
-| Forward session ids (`x-tfg-*` headers) to non-TrueFoundry model providers | `91381819` "Forward session ids to non-TrueFoundry model providers" | `fix/forward-session-headers-custom-providers` | PR not opened yet | upstream release contains it |
-| Delete unused Daytona snapshots on environment delete and rebuild | `9ba37ece` "Delete unused Daytona snapshots of sandbox environments" | `fix/delete-daytona-snapshots` | truefoundry/trueforge#1540 (PR not opened yet) | upstream release contains it |
+| Fix                                                                              | Commit on `splitit/v0.189.0`                                         | Fork branch (upstream PR source)               | Upstream PR / issue                      | Drop when                        |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------- | -------------------------------- |
+| Forward session ids (`x-tfg-*` headers) to non-TrueFoundry model providers       | `91381819` "Forward session ids to non-TrueFoundry model providers"  | `fix/forward-session-headers-custom-providers` | PR not opened yet                        | upstream release contains it     |
+| Delete unused Daytona snapshots on environment delete and rebuild                | `9ba37ece` "Delete unused Daytona snapshots of sandbox environments" | `fix/delete-daytona-snapshots`                 | truefoundry/trueforge#1767 (issue #1540) | upstream release contains it     |
+| Raise the Node heap for the Docker frontend build (heap OOM on smaller builders) | `68fdacd3` "Raise the Node heap for the Docker frontend build"       | none (Splitit only)                            | none                                     | upstream raises the limit itself |
 
 Commits made after 0.189.0 carry `Splitit-Fix:` and `Upstream-Branch:` trailers, so `git log --grep '^Splitit-Fix:'` lists them.
 
